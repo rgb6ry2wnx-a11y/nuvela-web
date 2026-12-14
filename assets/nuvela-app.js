@@ -210,6 +210,7 @@
       },
       {
         id: 'duvet-nuvela',
+        agotado: true, // 14/12/26: sin existencias. Quita esta línea cuando vuelva a haber.
         category: { es: 'Accesorios para Cama', en: 'Bed Accessories' },
         name: { es: 'Duvet Nuvela', en: 'Nuvela Duvet' },
         eyebrow: { es: 'Duvet', en: 'Duvet' },
@@ -231,6 +232,7 @@
         // Matrimonial para el protector) — agrega esas variantes si luego
         // las confirma.
         id: 'protector-colchon',
+        agotado: true, // 14/12/26: sin existencias. Quita esta línea cuando vuelva a haber.
         category: { es: 'Accesorios para Cama', en: 'Bed Accessories' },
         name: { es: 'Cobertor / Protector de Colchón', en: 'Mattress Protector' },
         eyebrow: { es: 'Protector', en: 'Protector' },
@@ -1072,6 +1074,10 @@
       const min = Math.min(...priced.map(v => v.price));
       return 'Q' + min.toLocaleString('en-US');
     }
+    // Etiqueta "Agotado" junto al precio de productos sin existencias (agotado: true en PRODUCTS)
+    function soldOutTag(p) {
+      return p && p.agotado ? `<span class="nv-soldout">${currentLang === 'es' ? 'Agotado' : 'Sold out'}</span>` : '';
+    }
     function formatPrice(price) {
       return price ? 'Q' + price.toLocaleString('en-US') : (currentLang === 'es' ? 'Próximamente' : 'Coming soon');
     }
@@ -1177,7 +1183,7 @@
             <button class="js-view-quote-cart btn-outline mt-2 sm:mt-3 w-full !text-[0.65rem] sm:!text-xs !py-2 sm:!py-3">${currentLang === 'es' ? 'Ver mi Cotización' : 'View My Quote'}</button>
       ` : `
             <p class="text-mist text-[0.6rem] sm:text-xs tracking-[0.18em] uppercase mt-3 sm:mt-6">${currentLang === 'es' ? 'Desde' : 'From'}</p>
-            <p class="font-price text-xl sm:text-3xl text-gold mt-1">${priceFrom(p)}</p>
+            <p class="font-price text-xl sm:text-3xl text-gold mt-1">${priceFrom(p)}${soldOutTag(p)}</p>
             <a href="${nvProductUrl(p.id)}" class="js-view-product nv-abtn btn-outline mt-3 sm:mt-6 w-full !text-[0.65rem] sm:!text-xs !py-2 sm:!py-3" data-product-id="${p.id}">${currentLang === 'es' ? 'Ver Detalle' : 'View Details'}</a>
       `;
       return `
@@ -1585,7 +1591,7 @@
             <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-5">${pick(p.name)}</h3>
             <p class="text-graphite text-sm mt-3 max-w-md mx-auto leading-relaxed">${blurb}</p>
             <p class="text-mist text-[0.6rem] tracking-[0.18em] uppercase mt-5">${currentLang === 'es' ? 'Desde' : 'From'}</p>
-            <p class="font-price text-2xl text-gold mt-1">${priceFrom(p)}</p>
+            <p class="font-price text-2xl text-gold mt-1">${priceFrom(p)}${soldOutTag(p)}</p>
             <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8">
               <button type="button" id="quiz-view-product-btn" class="btn-gold !px-8" data-product-id="${p.id}" ${quizState.result.variantHint ? `data-variant="${quizState.result.variantHint}"` : ''}>${currentLang === 'es' ? 'Ver Producto' : 'View Product'}</button>
               <button type="button" id="quiz-cita-btn" class="btn-outline !px-8">${currentLang === 'es' ? 'Agendar Cita' : 'Book a Visit'}</button>
@@ -2681,7 +2687,7 @@
         <button type="button" class="js-pd-size text-left border p-4 transition-colors rounded-xl ${pdSelectedVariant === v.name ? 'border-gold bg-cream' : 'border-pearl hover:border-gold'}" data-variant="${v.name}">
           <p class="font-serif text-lg text-ink">${v.name}</p>
           <p class="text-mist text-sm">${pick(v.detail)}</p>
-          <p class="font-price text-gold text-sm mt-1">${formatPrice(v.price)}</p>
+          <p class="font-price text-gold text-sm mt-1">${formatPrice(v.price)}${soldOutTag(p)}</p>
         </button>
       `).join('');
     }
@@ -2761,7 +2767,7 @@
                   <h3 class="font-serif text-3xl text-ink mt-3">${v.name}</h3>
                   <div class="my-8">
                     <p class="text-mist text-xs tracking-[0.18em] uppercase">${currentLang === 'es' ? 'Desde' : 'From'}</p>
-                    <p class="font-price text-5xl ${v.featured ? 'text-gold' : 'text-ink'} mt-1">${formatPrice(v.price)}</p>
+                    <p class="font-price text-5xl ${v.featured ? 'text-gold' : 'text-ink'} mt-1">${formatPrice(v.price)}${soldOutTag(p)}</p>
                   </div>
                   <ul class="space-y-2 text-sm text-graphite flex-grow">
                     <li class="flex gap-2"><span class="text-gold">◆</span><span>${pick(v.detail)}</span></li>

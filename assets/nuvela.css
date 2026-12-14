@@ -2521,3 +2521,6 @@
     .nv-why-guide b { color: var(--nv-gold-d); font-size: 1.1rem; transition: transform .3s; }
     .nv-why-guide:hover b { transform: translateX(3px); }
     @media (max-width: 640px) { .nv-why-guide { display: flex; align-items: center; border-radius: 18px; } .nv-why-guide-txt { font-size: .92rem; } }
+    /* Etiqueta "Agotado" junto al precio (14/12/26) */
+    .nv-soldout { display: inline-flex; align-items: center; margin-left: .6em; padding: .34em .75em .3em; border-radius: 980px; background: #F5F0E9; color: #1C1B19 !important; border: 1px solid rgba(28, 27, 25, .18); box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .6); font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: .62rem !important; font-weight: 700; font-style: normal; letter-spacing: .16em; text-transform: uppercase; line-height: 1; white-space: nowrap; vertical-align: middle; position: relative; top: -.12em; }
+    .nv-pd-price .nv-soldout { font-size: .7rem !important; margin-left: .2em; top: 0; align-self: center; }

@@ -522,7 +522,7 @@
             </div>
             <div class="nv-pcard-info">
               <div><p>${cat}</p><h3>${name}</h3></div>
-              <span class="nv-pcard-price">${price}</span>
+              <span class="nv-pcard-price">${price}${typeof soldOutTag === 'function' ? soldOutTag(p) : ''}</span>
             </div>
           </article>`;
       }).join('') + (camas.length ? `
@@ -847,6 +847,7 @@
       if (pr) {
         const desde = p.variants.some((v) => v.price) ? priceFrom(p) : '';
         const t = { es: desde ? 'Desde ' + desde : '', en: desde ? 'From ' + desde : '' };
+        if (p.agotado) { t.es += ' · Agotado'; t.en += ' · Sold out'; }
         pr.textContent = es ? t.es : t.en; pr.setAttribute('data-es', t.es); pr.setAttribute('data-en', t.en);
       }
     }
