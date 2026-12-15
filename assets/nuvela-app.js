@@ -97,6 +97,7 @@
       },
       {
         id: 'nuvela-hotel',
+        nuevo: true, // 14/12/26: etiqueta "Nuevo modelo". Quita esta línea para ocultarla.
         category: { es: 'Colchones', en: 'Mattresses' },
         name: { es: 'Nuvela Diamond', en: 'Nuvela Diamond' },
         eyebrow: { es: 'Colchón Nuvela Diamond', en: 'Nuvela Diamond Mattress' },
@@ -1075,6 +1076,12 @@
       return 'Q' + min.toLocaleString('en-US');
     }
     // Etiqueta "Agotado" junto al precio de productos sin existencias (agotado: true en PRODUCTS)
+    // Etiqueta "Nuevo modelo" junto al nombre (nuevo: true en PRODUCTS); corto = "Nuevo" para menús
+    function newTag(p, corto) {
+      if (!p || !p.nuevo) return '';
+      const es = currentLang === 'es';
+      return `<span class="nv-newtag${corto ? ' nv-newtag-sm' : ''}">${corto ? (es ? 'Nuevo' : 'New') : (es ? 'Nuevo modelo' : 'New model')}</span>`;
+    }
     function soldOutTag(p) {
       return p && p.agotado ? `<span class="nv-soldout">${currentLang === 'es' ? 'Agotado' : 'Sold out'}</span>` : '';
     }
@@ -1150,7 +1157,7 @@
               <svg class="nav-cat-chevron flex-shrink-0" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div class="nav-cat-body">
-              ${items.map(p => `<a href="${nvProductUrl(p.id)}" class="js-view-product nv-abtn block w-full text-left px-5 py-2 text-sm text-cream/90 hover:text-gold hover:bg-white/5 transition-colors" data-product-id="${p.id}">${pick(p.name)}</a>`).join('')}
+              ${items.map(p => `<a href="${nvProductUrl(p.id)}" class="js-view-product nv-abtn block w-full text-left px-5 py-2 text-sm text-cream/90 hover:text-gold hover:bg-white/5 transition-colors" data-product-id="${p.id}">${pick(p.name)}${newTag(p, true)}</a>`).join('')}
               ${camas ? `<button type="button" class="js-filter-category block w-full text-left px-5 py-2 text-sm text-gold hover:text-gold-light hover:bg-white/5 transition-colors" data-category="${cat.es}">${currentLang === 'es' ? 'Camastrones tapizados y camas (' + camas + ') →' : 'Upholstered bed frames & beds (' + camas + ') →'}</button>` : ''}
             </div>
           </div>
@@ -1200,7 +1207,7 @@
           </div>
           <div class="p-3 sm:p-8 flex flex-col flex-grow">
             <p class="eyebrow !text-[0.6rem] sm:!text-[0.72rem] !tracking-[0.16em] sm:!tracking-[0.32em]">${pick(p.eyebrow)}</p>
-            <h3 class="font-serif text-base sm:text-2xl text-ink mt-1 sm:mt-3 leading-tight">${pick(p.name)}</h3>
+            <h3 class="font-serif text-base sm:text-2xl text-ink mt-1 sm:mt-3 leading-tight">${pick(p.name)}${newTag(p)}</h3>
             <p class="hidden sm:block text-graphite text-sm mt-3 leading-relaxed flex-grow">${pick(p.cardText)}</p>
             ${priceBlock}
           </div>
@@ -1588,7 +1595,7 @@
             <div class="aspect-[4/3] max-w-xs mx-auto mt-4 bg-cream overflow-hidden border border-pearl">
               <img src="${p.mainImage}" alt="${pick(p.name)}" class="w-full h-full object-cover" onerror="this.style.display='none';" />
             </div>
-            <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-5">${pick(p.name)}</h3>
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-5">${pick(p.name)}${newTag(p)}</h3>
             <p class="text-graphite text-sm mt-3 max-w-md mx-auto leading-relaxed">${blurb}</p>
             <p class="text-mist text-[0.6rem] tracking-[0.18em] uppercase mt-5">${currentLang === 'es' ? 'Desde' : 'From'}</p>
             <p class="font-price text-2xl text-gold mt-1">${priceFrom(p)}${soldOutTag(p)}</p>
@@ -1745,7 +1752,7 @@
                     <img src="${p.mainImage}" alt="${pick(p.name)}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=80';" />
                   </div>
                   <div class="p-3 flex flex-col flex-grow">
-                    <h3 class="font-serif text-sm text-ink leading-snug">${pick(p.name)}</h3>
+                    <h3 class="font-serif text-sm text-ink leading-snug">${pick(p.name)}${newTag(p, true)}</h3>
                     <p class="font-price text-base text-gold mt-1">${priceFrom(p)}</p>
                     <button class="js-toggle-compare mt-2 w-full text-[0.65rem] tracking-[0.12em] uppercase py-2 transition-colors ${btnClass}" data-product-id="${p.id}" ${disabled ? 'disabled' : ''}>${label}</button>
                   </div>
@@ -1787,7 +1794,7 @@
                   <div class="w-20 h-20 md:w-24 md:h-24 mx-auto bg-cream mb-2 overflow-hidden border border-pearl">
                     <img src="${p.mainImage}" alt="${pick(p.name)}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=80';" />
                   </div>
-                  <h3 class="font-serif text-sm md:text-base text-ink leading-snug">${pick(p.name)}</h3>
+                  <h3 class="font-serif text-sm md:text-base text-ink leading-snug">${pick(p.name)}${newTag(p, true)}</h3>
                   ${p.variants && p.variants.length > 1 ? `
                     <div class="flex flex-wrap justify-center gap-1 mt-2">
                       ${p.variants.map(v => `
@@ -2757,7 +2764,7 @@
           <div class="relative z-10 max-w-7xl mx-auto px-6">
             <div class="text-center mb-10">
               <p class="eyebrow">${pick(p.eyebrow)}</p>
-              <h3 class="font-serif text-3xl md:text-4xl text-ink mt-3">${pick(p.name)}</h3>
+              <h3 class="font-serif text-3xl md:text-4xl text-ink mt-3">${pick(p.name)}${newTag(p)}</h3>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               ${p.variants.map(v => `

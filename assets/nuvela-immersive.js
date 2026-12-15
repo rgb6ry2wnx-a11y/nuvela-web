@@ -521,7 +521,7 @@
               <img src="${p.mainImage}" alt="${name}" loading="lazy" />
             </div>
             <div class="nv-pcard-info">
-              <div><p>${cat}</p><h3>${name}</h3></div>
+              <div><p>${cat}</p><h3>${name}${typeof newTag === 'function' ? newTag(p, true) : ''}</h3></div>
               <span class="nv-pcard-price">${price}${typeof soldOutTag === 'function' ? soldOutTag(p) : ''}</span>
             </div>
           </article>`;

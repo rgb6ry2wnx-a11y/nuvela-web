@@ -2524,3 +2524,9 @@
     /* Etiqueta "Agotado" junto al precio (14/12/26) */
     .nv-soldout { display: inline-flex; align-items: center; margin-left: .6em; padding: .34em .75em .3em; border-radius: 980px; background: #F5F0E9; color: #1C1B19 !important; border: 1px solid rgba(28, 27, 25, .18); box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .6); font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: .62rem !important; font-weight: 700; font-style: normal; letter-spacing: .16em; text-transform: uppercase; line-height: 1; white-space: nowrap; vertical-align: middle; position: relative; top: -.12em; }
     .nv-pd-price .nv-soldout { font-size: .7rem !important; margin-left: .2em; top: 0; align-self: center; }
+    /* Etiqueta "Nuevo modelo" junto al nombre del Nuvela Diamond (14/12/26) */
+    .nv-newtag { display: inline-flex; align-items: center; margin-left: .55em; padding: .36em .8em .32em; border-radius: 980px; background: linear-gradient(135deg, #D8BE7A 0%, #B99B3F 100%); color: #1C1B19 !important; font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: .62rem !important; font-weight: 700; font-style: normal; letter-spacing: .16em; text-transform: uppercase; line-height: 1; white-space: nowrap; vertical-align: middle; position: relative; top: -.1em; box-shadow: 0 6px 16px -10px rgba(185, 155, 63, .8); }
+    .nv-newtag-sm { font-size: .55rem !important; padding: .32em .6em .28em; letter-spacing: .14em; }
+    .nv-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-top: 1.5rem; }
+    .nv-title-row #pd-title { margin-top: 0 !important; }
+    .nv-title-row .nv-newtag { margin-left: 0; top: 0; font-size: .72rem !important; }
