@@ -8,6 +8,11 @@
       "statusCode": 301
     },
     {
+      "source": "/sorteo",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
       "source": "/:path*",
       "has": [
         {
